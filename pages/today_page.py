@@ -8,6 +8,8 @@ class TodayPage(tk.Frame):
         self.parent = parent
         self.colors = colors
         self.fonts = fonts
+        self.calories_consumed = 650
+        self.calories_goal = 2000
         self._build_ui()
 
     def _build_ui(self):
@@ -40,7 +42,7 @@ class TodayPage(tk.Frame):
         )
         tk.Label(
             calories_card,
-            text="0 / 2000 kcal",
+            text=f"{self.calories_consumed} / {self.calories_goal} kcal",
             background=self.colors["background"],
             fg=self.colors["text"],
             font=self.fonts["logo"],
@@ -61,7 +63,10 @@ class TodayPage(tk.Frame):
             orient="horizontal",
             mode="determinate",
             maximum=100,
-            value=0
+            value=self._calculate_progress(
+                self.calories_consumed,
+                self.calories_goal
+            )
         ).grid(
             row=1,
             column=0,
@@ -84,3 +89,10 @@ class TodayPage(tk.Frame):
             pady=(0,16)
         )
         return card
+
+    def _calculate_progress(self, consumed, goal):
+        if goal <= 0:
+            return 0
+        percent = (consumed / goal) * 100
+        percent = min(100, percent)
+        return percent
