@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+from pages.today_page import TodayPage
 
 class DesktopIntakeApp(tk.Tk):
 
@@ -11,7 +12,9 @@ class DesktopIntakeApp(tk.Tk):
             "text": "#111827",
             "border": "#e5e7eb",
             "navigation_active": "#e5e7eb",
-            "navigation_hover": "#f3f4f6"
+            "navigation_hover": "#f3f4f6",
+            "calories": "#f97316",
+            "progress_track": "#e5e7eb"
         }
         self.fonts={
             "logo": ("Segoe UI", 22, "bold"),
@@ -54,6 +57,13 @@ class DesktopIntakeApp(tk.Tk):
             "Navigation.TButton",
             background=[("active", self.colors["navigation_hover"]),
                         ("pressed", self.colors["navigation_active"])]
+        )
+        self.style.configure(
+            "Calories.Horizontal.TProgressbar",
+            background=self.colors["calories"],
+            troughcolor=self.colors["progress_track"],
+            borderwidth=0,
+            thickness=10
         )
 
     def _create_layout(self):
@@ -175,8 +185,19 @@ class DesktopIntakeApp(tk.Tk):
         )
 
     def _show_today(self):
-        page_frame = self._prepare_page(self.today_button)
-        self._create_page_title(page_frame, "Today")
+        self._clear_content()
+        self._set_active_navigation(self.today_button)
+        today_page = TodayPage(
+            self.content_frame,
+            self.colors,
+            self.fonts
+        )
+        today_page.pack(
+            fill="both",
+            expand=True,
+            padx=32,
+            pady=24
+        )
     
     def _show_calendar(self):
         page_frame = self._prepare_page(self.calendar_button)
