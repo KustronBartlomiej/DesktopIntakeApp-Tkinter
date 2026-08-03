@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+from pages.today_page import TodayPage
 
 class DesktopIntakeApp(tk.Tk):
 
@@ -10,7 +11,15 @@ class DesktopIntakeApp(tk.Tk):
             "surface": "#ffffff",
             "text": "#111827",
             "border": "#e5e7eb",
-            "navigation_active": "#e5e7eb"
+            "navigation_active": "#e5e7eb",
+            "navigation_hover": "#f3f4f6",
+            "calories": "#f97316",
+            "progress_track": "#e5e7eb"
+        }
+        self.fonts={
+            "logo": ("Segoe UI", 22, "bold"),
+            "page_title": ("Segoe UI", 22, "bold"),
+            "navigation": ("Segoe UI", 11)
         }
         self._configure_styles()
         self._configure_window()
@@ -30,6 +39,7 @@ class DesktopIntakeApp(tk.Tk):
             "Navigation.TButton",
             background=self.colors["surface"],
             foreground=self.colors["text"],
+            font=self.fonts["navigation"],
             anchor="w",
             padding=(12, 10),
             borderwidth=0
@@ -38,9 +48,22 @@ class DesktopIntakeApp(tk.Tk):
             "ActiveNavigation.TButton",
             background=self.colors["navigation_active"],
             foreground=self.colors["text"],
+            font=self.fonts["navigation"],
             anchor="w",
             padding=(12, 10),
             borderwidth=0
+        )
+        self.style.map(
+            "Navigation.TButton",
+            background=[("active", self.colors["navigation_hover"]),
+                        ("pressed", self.colors["navigation_active"])]
+        )
+        self.style.configure(
+            "Calories.Horizontal.TProgressbar",
+            background=self.colors["calories"],
+            troughcolor=self.colors["progress_track"],
+            borderwidth=0,
+            thickness=10
         )
 
     def _create_layout(self):
@@ -60,7 +83,8 @@ class DesktopIntakeApp(tk.Tk):
         self.navigation_separator = ttk.Separator(
             self.main_frame,
             orient="vertical"
-        ).pack(
+        )
+        self.navigation_separator.pack(
             side="left",
             fill="y"
         )
@@ -75,6 +99,20 @@ class DesktopIntakeApp(tk.Tk):
         )
 
         self.navigation_frame.pack_propagate(False)
+
+    def _create_page_frame(self):
+        frame = tk.Frame(
+            master=self.content_frame,
+            bg=self.colors["background"]
+        )
+        frame.pack(
+            fill="both",
+            expand=True,
+            padx=32,
+            pady=24
+        )
+
+        return frame
 
     def _create_navigation_button(self, text, command, active=False, side="top"):
         if active:
@@ -103,7 +141,7 @@ class DesktopIntakeApp(tk.Tk):
             text="Intake",
             bg=self.colors["surface"],
             fg=self.colors["text"],
-            font=("Segoe UI", 22, "bold")
+            font=self.fonts["logo"]
         ).pack(
             anchor="w",
             padx=24,
@@ -149,27 +187,33 @@ class DesktopIntakeApp(tk.Tk):
     def _show_today(self):
         self._clear_content()
         self._set_active_navigation(self.today_button)
-        self._create_page_title("Today")
+        today_page = TodayPage(
+            self.content_frame,
+            self.colors,
+            self.fonts
+        )
+        today_page.pack(
+            fill="both",
+            expand=True,
+            padx=32,
+            pady=24
+        )
     
     def _show_calendar(self):
-        self._clear_content()
-        self._set_active_navigation(self.calendar_button)
-        self._create_page_title("Calendar")
+        page_frame = self._prepare_page(self.calendar_button)
+        self._create_page_title(page_frame, "Calendar")
 
     def _show_products_list(self):
-        self._clear_content()
-        self._set_active_navigation(self.product_list_button)
-        self._create_page_title("Product Lists")
+        page_frame = self._prepare_page(self.product_list_button)
+        self._create_page_title(page_frame, "Product Lists")
 
     def _show_notifications(self):
-        self._clear_content()
-        self._set_active_navigation(self.notifications_button)
-        self._create_page_title("Notifications")
+        page_frame = self._prepare_page(self.notifications_button)
+        self._create_page_title(page_frame, "Notifications")
 
     def _show_settings(self):
-        self._clear_content()
-        self._set_active_navigation(self.settings_button)
-        self._create_page_title("Settings")
+        page_frame = self._prepare_page(self.settings_button)
+        self._create_page_title(page_frame, "Settings")
 
     def _logout(self):
         print("Logout")
@@ -183,18 +227,23 @@ class DesktopIntakeApp(tk.Tk):
             button.configure(style="Navigation.TButton")
         active_button.configure(style="ActiveNavigation.TButton")
 
-    def _create_page_title(self, text):
+    def _create_page_title(self, parent, text):
         tk.Label(
-            master=self.content_frame,
+            master=parent,
             text=text,
             bg=self.colors["background"],
             fg=self.colors["text"],
-            font=("Segoe UI", 22, "bold")
+            font=self.fonts["page_title"]
         ).pack(
-            anchor="nw",
-            padx=32,
-            pady=(24,16)
+            anchor="w",
+            pady=(0,16)
         )
+
+    def _prepare_page(self, active_button):
+        self._clear_content()
+        self._set_active_navigation(active_button)
+        page_frame = self._create_page_frame()
+        return page_frame
 
 if __name__ == "__main__":
 
