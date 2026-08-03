@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from widgets.ring_progress import RingProgress
 
 class TodayPage(tk.Frame):
 
@@ -10,6 +10,8 @@ class TodayPage(tk.Frame):
         self.fonts = fonts
         self.calories_consumed = 650
         self.calories_goal = 2000
+        self.protein_consumed = 100
+        self.protein_goal = 150
         self._build_ui()
 
     def _build_ui(self):
@@ -23,7 +25,15 @@ class TodayPage(tk.Frame):
             anchor="w",
             pady=(0,16)
         )
-        calories_card = self._create_card(self)
+        summary_frame=tk.Frame(
+            master=self,
+            bg=self.colors["background"]
+        )
+        summary_frame.pack(
+            fill="x",
+            pady=(0,16)
+        )
+        calories_card=self._create_card(summary_frame, 0, 0)
         tk.Label(
             calories_card,
             text="Calories",
@@ -43,7 +53,36 @@ class TodayPage(tk.Frame):
         tk.Label(
             calories_card,
             text=f"{self.calories_consumed} / {self.calories_goal} kcal",
-            background=self.colors["background"],
+            background=self.colors["surface"],
+            fg=self.colors["text"],
+            font=self.fonts["logo"],
+            padx=20,
+            pady=16,
+            anchor="w"
+        ).grid(
+            row=1,
+            column=0,
+            sticky="nsew",
+            padx=(8,20),
+            pady=(16, 8)
+        )
+        RingProgress(
+            calories_card,
+            self.colors["surface"],
+            self.colors["progress_track"],
+            self.colors["calories"],
+            value=self._calculate_progress(self.calories_consumed, self.calories_goal),
+            size=180
+            ).grid(
+                row=2,
+                column=0,
+                pady=(16, 8)
+            )
+        protein_card=self._create_card(summary_frame, 0, 1)
+        tk.Label(
+            protein_card,
+            text="Protein",
+            background=self.colors["surface"],
             fg=self.colors["text"],
             font=self.fonts["logo"],
             padx=20,
@@ -51,32 +90,45 @@ class TodayPage(tk.Frame):
             anchor="w"
         ).grid(
             row=0,
-            column=1,
-            sticky="e",
-            padx=(8,20),
-            pady=(16, 8)
+            column=0,
+            sticky="w",
+            padx=(20,8),
+            pady=(16,8)
         )
-        calories_card.columnconfigure(0, weight=1)
-        ttk.Progressbar(
-            calories_card,
-            style="Calories.Horizontal.TProgressbar",
-            orient="horizontal",
-            mode="determinate",
-            maximum=100,
-            value=self._calculate_progress(
-                self.calories_consumed,
-                self.calories_goal
-            )
+        tk.Label(
+            protein_card,
+            text=f"{self.protein_consumed} / {self.protein_goal} g",
+            background=self.colors["surface"],
+            fg=self.colors["text"],
+            font=self.fonts["logo"],
+            padx=20,
+            pady=16,
+            anchor="w"
         ).grid(
             row=1,
             column=0,
-            columnspan=2,
-            sticky="ew",
-            padx=20,
-            pady=(0,16)
+            sticky="nsew",
+            padx=(8,20),
+            pady=(16, 8)
         )
+        RingProgress(
+            protein_card,
+            self.colors["surface"],
+            self.colors["progress_track"],
+            self.colors["protein"],
+            value=self._calculate_progress(self.protein_consumed, self.protein_goal),
+            size=180
+        ).grid(
+            row=2,
+            column=0,
+            pady=(16, 8)
+        )
+        protein_card.columnconfigure(0, weight=1)
+        calories_card.columnconfigure(0, weight=1)
+        summary_frame.columnconfigure(0, weight=1, uniform="summary")
+        summary_frame.columnconfigure(1, weight=1, uniform="summary")
 
-    def _create_card(self, parent):
+    def _create_card(self, parent, row, column):
         card = tk.Frame(
             master=parent,
             bg=self.colors["surface"],
@@ -84,8 +136,10 @@ class TodayPage(tk.Frame):
             highlightthickness=1,
             bd=0
         )
-        card.pack(
-            fill="x",
+        card.grid(
+            row=row,
+            column=column,
+            sticky="nsew",
             pady=(0,16)
         )
         return card

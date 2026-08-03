@@ -14,6 +14,7 @@ class DesktopIntakeApp(tk.Tk):
             "navigation_active": "#e5e7eb",
             "navigation_hover": "#f3f4f6",
             "calories": "#f97316",
+            "protein": "#005eff",
             "progress_track": "#e5e7eb"
         }
         self.fonts={
