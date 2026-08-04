@@ -2,7 +2,7 @@ import tkinter as tk
 
 class RingProgress(tk.Canvas):
 
-    def __init__(self, parent, background, track_color, progress_color, value=0, size=100):
+    def __init__(self, parent, background, track_color, progress_color, text_color, value=0, size=100):
         super().__init__(
             master = parent,
             width=size,
@@ -12,10 +12,12 @@ class RingProgress(tk.Canvas):
         )
         self.track_color=track_color
         self.size=size
-        self._draw_widget()
         self.progress_color=progress_color
         self.value=value
+        self.text_color=text_color
+        self._draw_widget()
         self._draw_arc()
+        self._draw_percent()
 
     def _draw_widget(self):
         self.create_oval(
@@ -39,4 +41,13 @@ class RingProgress(tk.Canvas):
             style="arc",
             outline=self.progress_color,
             width=12
+        )
+
+    def _draw_percent(self):
+        self.create_text(
+            self.size/2,
+            self.size/2,
+            fill=self.text_color,
+            font=("Segoe UI", 18, "bold"),
+            text=f"{round(self.value)}%"
         )
