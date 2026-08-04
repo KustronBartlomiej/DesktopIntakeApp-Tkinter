@@ -18,7 +18,10 @@ class DesktopIntakeApp(tk.Tk):
             "calories": "#f97316",
             "protein": "#005eff",
             "progress_track": "#e5e7eb",
-            "muted_text": "#9ca3af"
+            "muted_text": "#9ca3af",
+            "button_primary": "#111827",
+            "button_primary_hover": "#374151",
+            "button_text": "#ffffff"
         }
         self.fonts={
             "logo": ("Segoe UI", 22, "bold"),
@@ -60,10 +63,23 @@ class DesktopIntakeApp(tk.Tk):
             padding=(12, 10),
             borderwidth=0
         )
+        self.style.configure(
+            "Primary.TButton",
+            backgrond=self.colors["button_primary"],
+            foreground=self.colors["button_text"],
+            font=self.fonts["navigation"],
+            padding=(16,10),
+            borderwidth=0
+        )
         self.style.map(
             "Navigation.TButton",
             background=[("active", self.colors["navigation_hover"]),
                         ("pressed", self.colors["navigation_active"])]
+        )
+        self.style.map(
+            "Primary.TButton",
+            background=[("active", self.colors["button_primary_hover"]),
+                        ("pressed", self.colors["button_primary"])]
         )
         self.style.configure(
             "Calories.Horizontal.TProgressbar",
