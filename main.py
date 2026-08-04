@@ -8,18 +8,25 @@ class DesktopIntakeApp(tk.Tk):
         super().__init__()
         self.colors={
             "background": "#f9fafb",
+            "calories_background": "#ffefde",
+            "protein_background": "#d5e7f8", 
             "surface": "#ffffff",
             "text": "#111827",
             "border": "#e5e7eb",
             "navigation_active": "#e5e7eb",
             "navigation_hover": "#f3f4f6",
             "calories": "#f97316",
-            "progress_track": "#e5e7eb"
+            "protein": "#005eff",
+            "progress_track": "#e5e7eb",
+            "muted_text": "#9ca3af"
         }
         self.fonts={
             "logo": ("Segoe UI", 22, "bold"),
             "page_title": ("Segoe UI", 22, "bold"),
-            "navigation": ("Segoe UI", 11)
+            "navigation": ("Segoe UI", 11),
+            "card_title": ("Segoe UI", 12, "bold"),
+            "card_value": ("Segoe UI", 18, "bold"),
+            "date_font": ("Segoe UI", 10)
         }
         self._configure_styles()
         self._configure_window()
