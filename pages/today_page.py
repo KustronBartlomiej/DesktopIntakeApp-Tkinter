@@ -5,16 +5,19 @@ from tkinter import ttk
 
 class TodayPage(tk.Frame):
 
-    def __init__(self, parent, colors, fonts):
+    def __init__(self, parent, colors, fonts, on_add_meal):
         super().__init__(parent, bg=colors["background"])
         self.parent = parent
         self.colors = colors
         self.fonts = fonts
-        self.calories_consumed = 650
+        self.on_add_meal = on_add_meal
         self.calories_goal = 2000
-        self.protein_consumed = 100
         self.protein_goal = 150
-        self.entries={"Tofu": (100, 150, 60), "Tomato": (100, 43, 4)}
+        self.entries=[
+            {"name": "Tofu", "weight": 100, "calories": 147, "protein": 70},
+            {"name": "pinsa", "weight": 150, "calories": 250, "protein": 8}
+        ]
+        self.daily_intake = self._calculate_intake()
         self._build_ui()
 
     def _build_ui(self):
@@ -70,7 +73,7 @@ class TodayPage(tk.Frame):
             right_header,
             text="Add meal",
             style="Primary.TButton",
-            command=self._add_meal
+            command=self.on_add_meal
         )
         add_meal_button.pack(
             side="right",
@@ -92,7 +95,7 @@ class TodayPage(tk.Frame):
             "Calories",
             self.colors["calories_background"], 
             self.colors["calories"], 
-            self.calories_consumed,
+            self.daily_intake["daily_calories"],
             self.calories_goal, 
             "kcal", 
             (20,8)
@@ -104,7 +107,7 @@ class TodayPage(tk.Frame):
             "Protein",
             self.colors["protein_background"],
             self.colors["protein"],
-            self.protein_consumed,
+            self.daily_intake["daily_protein"],
             self.protein_goal,
             "g",
             (8,20)
@@ -148,6 +151,15 @@ class TodayPage(tk.Frame):
         percent = (consumed / goal) * 100
         percent = min(100, percent)
         return percent
+
+    def _calculate_intake(self):
+        calories = 0
+        protein = 0
+        if self.entries:
+            for entry in self.entries:
+                calories += entry["calories"]
+                protein += entry["protein"]
+        return {"daily_calories": calories, "daily_protein": protein}
 
     def _create_summary_card(
             self,
@@ -219,7 +231,7 @@ class TodayPage(tk.Frame):
                 pady=(0, 20)
             )
         else:
-            for entry in self.entries.keys():
+            for entry in self.entries:
                 entry_frame=tk.Frame(
                     card,
                     bg=self.colors["surface"],
@@ -231,7 +243,7 @@ class TodayPage(tk.Frame):
                 )
                 tk.Label(
                     entry_frame,
-                    text=entry,
+                    text=entry["name"],
                     bg=self.colors["surface"],
                     fg=self.colors["text"],
                     anchor="w"
@@ -242,7 +254,7 @@ class TodayPage(tk.Frame):
                 )
                 tk.Label(
                     entry_frame,
-                    text=f"{self.entries[entry][0]} g | {self.entries[entry][1]} kcal | {self.entries[entry][2]} g protein",
+                    text=f"{entry['weight']} g | {entry['name']} kcal | {entry['protein']} g protein",
                     bg=self.colors["surface"],
                     fg=self.colors["text"],
                     anchor="w"
@@ -251,6 +263,3 @@ class TodayPage(tk.Frame):
                     padx=(0, 20),
                     pady=(0, 20)
                 )
-
-    def _add_meal(self):
-        print("Add meal")
