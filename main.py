@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from pages.today_page import TodayPage
+from pages.add_meal_page import AddMealPage
 
 class DesktopIntakeApp(tk.Tk):
 
@@ -65,7 +66,7 @@ class DesktopIntakeApp(tk.Tk):
         )
         self.style.configure(
             "Primary.TButton",
-            backgrond=self.colors["button_primary"],
+            background=self.colors["button_primary"],
             foreground=self.colors["button_text"],
             font=self.fonts["navigation"],
             padding=(16,10),
@@ -213,7 +214,8 @@ class DesktopIntakeApp(tk.Tk):
         today_page = TodayPage(
             self.content_frame,
             self.colors,
-            self.fonts
+            self.fonts,
+            self._show_add_meal
         )
         today_page.pack(
             fill="both",
@@ -267,6 +269,23 @@ class DesktopIntakeApp(tk.Tk):
         self._set_active_navigation(active_button)
         page_frame = self._create_page_frame()
         return page_frame
+
+    def _show_add_meal(self):
+        self._clear_content()
+        self._set_active_navigation(self.today_button)
+        add_meal_page=AddMealPage(
+            self.content_frame, 
+            self.colors, 
+            self.fonts,
+            on_back=self._show_today
+        )
+        add_meal_page.pack(
+            fill="both",
+            expand=True,
+            padx=32,
+            pady=24
+        )
+        
 
 if __name__ == "__main__":
 

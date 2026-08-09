@@ -1,13 +1,15 @@
 import tkinter as tk
 from tkinter import ttk
 
-class AddMealPage(tk.Tk):
+class AddMealPage(tk.Frame):
 
     def __init__(self, parent, colors, fonts, on_back):
+        super().__init__(parent, bg=colors["surface"])
         self.parent=parent
         self.colors=colors
         self.fonts=fonts
         self.on_back=on_back
+        self._build_ui()
 
     def _build_ui(self):
         meal_frame=tk.Frame(
@@ -30,7 +32,7 @@ class AddMealPage(tk.Tk):
         )
         button=ttk.Button(
             meal_frame,
-            text="Add meal",
+            text="Back",
             command=self.on_back
         )
         button.pack(
