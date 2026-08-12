@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from pages.today_page import TodayPage
+from pages.add_meal_page import AddMealPage
 
 class DesktopIntakeApp(tk.Tk):
 
@@ -18,7 +19,10 @@ class DesktopIntakeApp(tk.Tk):
             "calories": "#f97316",
             "protein": "#005eff",
             "progress_track": "#e5e7eb",
-            "muted_text": "#9ca3af"
+            "muted_text": "#9ca3af",
+            "button_primary": "#111827",
+            "button_primary_hover": "#374151",
+            "button_text": "#ffffff"
         }
         self.fonts={
             "logo": ("Segoe UI", 22, "bold"),
@@ -60,10 +64,30 @@ class DesktopIntakeApp(tk.Tk):
             padding=(12, 10),
             borderwidth=0
         )
+        self.style.configure(
+            "Primary.TButton",
+            background=self.colors["button_primary"],
+            foreground=self.colors["button_text"],
+            font=self.fonts["navigation"],
+            padding=(16,10),
+            borderwidth=0
+        )
+        self.style.configure(
+            "Form.TEntry",
+            background=self.colors["surface"],
+            foreground=self.colors["text"],
+            padding=(10,8),
+            borderwidth=0
+        )
         self.style.map(
             "Navigation.TButton",
             background=[("active", self.colors["navigation_hover"]),
                         ("pressed", self.colors["navigation_active"])]
+        )
+        self.style.map(
+            "Primary.TButton",
+            background=[("active", self.colors["button_primary_hover"]),
+                        ("pressed", self.colors["button_primary"])]
         )
         self.style.configure(
             "Calories.Horizontal.TProgressbar",
@@ -197,7 +221,8 @@ class DesktopIntakeApp(tk.Tk):
         today_page = TodayPage(
             self.content_frame,
             self.colors,
-            self.fonts
+            self.fonts,
+            self._show_add_meal
         )
         today_page.pack(
             fill="both",
@@ -251,6 +276,23 @@ class DesktopIntakeApp(tk.Tk):
         self._set_active_navigation(active_button)
         page_frame = self._create_page_frame()
         return page_frame
+
+    def _show_add_meal(self):
+        self._clear_content()
+        self._set_active_navigation(self.today_button)
+        add_meal_page=AddMealPage(
+            self.content_frame, 
+            self.colors, 
+            self.fonts,
+            on_back=self._show_today
+        )
+        add_meal_page.pack(
+            fill="both",
+            expand=True,
+            padx=32,
+            pady=24
+        )
+        
 
 if __name__ == "__main__":
 
