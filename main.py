@@ -72,6 +72,13 @@ class DesktopIntakeApp(tk.Tk):
             padding=(16,10),
             borderwidth=0
         )
+        self.style.configure(
+            "Form.TEntry",
+            background=self.colors["surface"],
+            foreground=self.colors["text"],
+            padding=(10,8),
+            borderwidth=0
+        )
         self.style.map(
             "Navigation.TButton",
             background=[("active", self.colors["navigation_hover"]),
